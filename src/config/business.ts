@@ -20,6 +20,10 @@ export const BUSINESS_CONFIG = {
   plusCodeShort: '6JF9+F9',
   instagramUrl: 'https://www.instagram.com/jiya.interiorstudio/',
   instagramHandle: '@jiya.interiorstudio',
+  founderName: 'Vismay Joshi',
+  founderInstagramUrl:
+    'https://www.instagram.com/vismayjoshi?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==',
+  founderInstagramHandle: '@vismayjoshi',
   googleMapsUrl: 'https://maps.app.goo.gl/yqvQ4cBR9poZSxCz9',
   googleMapsEmbedUrl:
     'https://maps.google.com/maps?q=Jiya%20Interior%20Design%20Studio%20Kirti%20Dham%20Society%20Vavol%20Gandhinagar%20382016&t=&z=15&ie=UTF8&iwloc=&output=embed',

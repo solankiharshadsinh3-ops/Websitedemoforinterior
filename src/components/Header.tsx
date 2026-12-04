@@ -1,32 +1,47 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Menu, X, Phone, ArrowUpRight } from 'lucide-react';
 import { BrandMark } from './BrandMark';
+import { LanguageSelector } from './LanguageSelector';
 import { BUSINESS_CONFIG, buildWhatsAppUrl } from '../config/business';
+import { useLanguage } from '../i18n/LanguageContext';
 
 const NAV_ITEMS = [
-  { id: 'home', label: 'HOME', href: '#home' },
-  { id: 'about', label: 'ABOUT', href: '#about' },
-  { id: 'services', label: 'SERVICES', href: '#services' },
-  { id: 'portfolio', label: 'PORTFOLIO', href: '#portfolio' },
-  { id: 'process', label: 'OUR PROCESS', href: '#process' },
-  { id: 'reviews', label: 'REVIEWS', href: '#reviews' },
-  { id: 'contact', label: 'CONTACT', href: '#contact' },
+  { id: 'home', href: '#home' },
+  { id: 'about', href: '#about' },
+  { id: 'services', href: '#services' },
+  { id: 'portfolio', href: '#portfolio' },
+  { id: 'process', href: '#process' },
+  { id: 'reviews', href: '#reviews' },
+  { id: 'contact', href: '#contact' },
 ] as const;
 
-export const Header: React.FC = () => {
+export const Header: React.FC = React.memo(() => {
+  const { t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
 
+  // Zero-listener scroll detection via 48px sentinel IntersectionObserver
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 48);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const sentinel = sentinelRef.current;
+    if (!sentinel) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) {
+          setScrolled(!entry.isIntersecting);
+        }
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(sentinel);
+    return () => observer.disconnect();
   }, []);
 
+  // Section spy
   useEffect(() => {
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
       (el): el is HTMLElement => Boolean(el)
@@ -49,48 +64,54 @@ export const Header: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
   }, [mobileOpen]);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setMobileOpen(false);
-    const id = href.replace('#', '');
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+  const handleLinkClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      e.preventDefault();
+      setMobileOpen(false);
+      const id = href.replace('#', '');
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    },
+    []
+  );
 
   return (
     <>
+      {/* 48px invisible top sentinel for scroll-state IntersectionObserver */}
+      <div
+        ref={sentinelRef}
+        aria-hidden="true"
+        className="absolute top-0 left-0 w-px h-12 pointer-events-none"
+      />
+
       <header
         className={`fixed top-0 inset-x-0 z-50 transition-[background-color,border-color,padding] duration-300 ${
           scrolled
-            ? 'bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#292720]/10 py-3.5'
+            ? 'bg-[#FAF9F6]/[0.97] border-b border-[#292720]/10 py-3.5 shadow-[0_1px_12px_rgba(41,39,32,0.04)]'
             : 'bg-gradient-to-b from-[#292720]/65 via-[#292720]/25 to-transparent border-b border-white/10 py-5'
         }`}
       >
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-6">
+        <div className="max-w-[1400px] mx-auto px-3.5 sm:px-8 lg:px-8 xl:px-12 flex items-center justify-between gap-2 sm:gap-4 xl:gap-6">
           <a
             href="#home"
             onClick={(e) => handleLinkClick(e, '#home')}
-            aria-label="Jiya Interior Design Studio Home"
-            className="shrink-0 focus-visible:outline-2"
+            aria-label={t.nav.homeLinkAria}
+            className="shrink-0 min-w-0 focus-visible:outline-2"
           >
             <BrandMark tone={scrolled ? 'dark' : 'light'} size="sm" />
           </a>
 
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-5 xl:gap-7"
+            className="hidden lg:flex items-center gap-3 xl:gap-5"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -99,7 +120,7 @@ export const Header: React.FC = () => {
                   key={item.id}
                   href={item.href}
                   onClick={(e) => handleLinkClick(e, item.href)}
-                  className={`relative py-1 text-[11px] font-medium tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                  className={`relative py-1 text-[10.5px] xl:text-[11px] font-medium tracking-[0.12em] xl:tracking-[0.16em] whitespace-nowrap shrink-0 transition-colors duration-200 ${
                     scrolled
                       ? isActive
                         ? 'text-[#292720]'
@@ -109,7 +130,7 @@ export const Header: React.FC = () => {
                         : 'text-[#FAF9F6]/80 hover:text-[#FAF9F6]'
                   }`}
                 >
-                  {item.label}
+                  {t.nav[item.id]}
                   <span
                     aria-hidden="true"
                     className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#C6A875] transition-transform duration-300 origin-left ${
@@ -121,25 +142,27 @@ export const Header: React.FC = () => {
             })}
           </nav>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <LanguageSelector tone={scrolled ? 'dark' : 'light'} compact />
+
             <a
               href="#contact"
               onClick={(e) => handleLinkClick(e, '#contact')}
-              className={`hidden lg:inline-flex items-center justify-center px-5 py-2.5 text-[11px] font-medium tracking-[0.2em] whitespace-nowrap shrink-0 transition-colors duration-200 ${
+              className={`hidden lg:inline-flex items-center justify-center px-3.5 xl:px-5 py-2 xl:py-2.5 text-[10px] xl:text-[11px] font-medium tracking-[0.14em] xl:tracking-[0.18em] whitespace-nowrap shrink-0 transition-colors duration-200 ${
                 scrolled
                   ? 'bg-[#292720] text-[#FAF9F6] hover:bg-[#96836D]'
                   : 'bg-[#FAF9F6] text-[#292720] hover:bg-[#E8DFD0]'
               }`}
             >
-              LET&apos;S TALK
+              {t.nav.letsTalk}
             </a>
 
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={mobileOpen ? t.nav.closeMenuAria : t.nav.openMenuAria}
               aria-expanded={mobileOpen}
-              className={`lg:hidden inline-flex items-center justify-center w-11 h-11 transition-colors ${
+              className={`lg:hidden inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 transition-colors ${
                 scrolled
                   ? 'text-[#292720] hover:bg-[#E8DFD0]/60'
                   : 'text-[#FAF9F6] hover:bg-white/10'
@@ -168,19 +191,7 @@ export const Header: React.FC = () => {
                 className="flex items-center justify-between py-4 min-h-[52px] group"
               >
                 <span className="font-serif text-2xl sm:text-3xl tracking-wide text-[#292720] group-hover:text-[#96836D] transition-colors">
-                  {item.label === 'HOME'
-                    ? 'Home'
-                    : item.label === 'ABOUT'
-                      ? 'About Studio'
-                      : item.label === 'SERVICES'
-                        ? 'Services'
-                        : item.label === 'PORTFOLIO'
-                          ? 'Portfolio'
-                          : item.label === 'OUR PROCESS'
-                            ? 'Our Process'
-                            : item.label === 'REVIEWS'
-                              ? 'Client Reviews'
-                              : 'Contact'}
+                  {t.nav.mobileLabels[item.id]}
                 </span>
                 <span className="text-xs font-medium tracking-[0.2em] text-[#96836D] tabular-nums">
                   0{idx + 1}
@@ -195,25 +206,25 @@ export const Header: React.FC = () => {
               onClick={(e) => handleLinkClick(e, '#contact')}
               className="w-full min-h-[48px] inline-flex items-center justify-center bg-[#292720] text-[#FAF9F6] text-xs font-medium tracking-[0.22em] uppercase"
             >
-              LET&apos;S TALK
+              {t.nav.letsTalk}
             </a>
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               <a
                 href={BUSINESS_CONFIG.phoneTelHref}
-                className="min-h-[44px] inline-flex items-center justify-center gap-2 border border-[#292720]/20 text-xs font-medium tracking-[0.14em] text-[#292720]"
+                className="min-h-[44px] px-2 inline-flex items-center justify-center gap-1.5 sm:gap-2 border border-[#292720]/20 text-[11px] sm:text-xs font-medium tracking-[0.08em] sm:tracking-[0.14em] text-[#292720] whitespace-nowrap"
               >
-                <Phone className="w-3.5 h-3.5 text-[#96836D]" />
+                <Phone className="w-3.5 h-3.5 text-[#96836D] shrink-0" />
                 <span>{BUSINESS_CONFIG.phoneDisplay}</span>
               </a>
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 border border-[#292720]/20 text-xs font-medium tracking-[0.14em] text-[#292720]"
+                className="min-h-[44px] px-2 inline-flex items-center justify-center gap-1.5 border border-[#292720]/20 text-[11px] sm:text-xs font-medium tracking-[0.08em] sm:tracking-[0.14em] text-[#292720] whitespace-nowrap"
               >
-                <span>WHATSAPP</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#96836D]" />
+                <span>{t.nav.whatsapp}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#96836D] shrink-0" />
               </a>
             </div>
 
@@ -225,4 +236,6 @@ export const Header: React.FC = () => {
       )}
     </>
   );
-};
+});
+
+Header.displayName = 'Header';

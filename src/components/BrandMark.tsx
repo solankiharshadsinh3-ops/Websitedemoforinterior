@@ -1,4 +1,6 @@
 import React from 'react';
+import { StudioImage } from './StudioImage';
+import { STUDIO_MEDIA } from '../data/studioData';
 
 interface BrandMarkProps {
   tone?: 'light' | 'dark';
@@ -6,79 +8,75 @@ interface BrandMarkProps {
   className?: string;
 }
 
-export const BrandMark: React.FC<BrandMarkProps> = ({
-  tone = 'dark',
-  size = 'md',
-  className = '',
-}) => {
-  const primaryText = tone === 'light' ? 'text-[#FAF9F6]' : 'text-[#292720]';
-  const secondaryText = tone === 'light' ? 'text-[#E8DFD0]/85' : 'text-[#777268]';
-  const strokePrimary = tone === 'light' ? '#FAF9F6' : '#292720';
-  const strokeAccent = '#C6A875';
+export const BrandMark: React.FC<BrandMarkProps> = React.memo(
+  ({ tone = 'dark', size = 'md', className = '' }) => {
+    const primaryText = tone === 'light' ? 'text-[#FAF9F6]' : 'text-[#292720]';
+    const secondaryText = tone === 'light' ? 'text-[#E8DFD0]/85' : 'text-[#777268]';
+    const frameBorder =
+      tone === 'light'
+        ? 'border-[#C6A875]/55 shadow-[0_2px_12px_rgba(0,0,0,0.28)]'
+        : 'border-[#C6A875]/65 shadow-[0_2px_10px_rgba(41,39,32,0.12)]';
 
-  const iconSize = size === 'sm' ? 'w-7 h-7' : size === 'lg' ? 'w-11 h-11' : 'w-9 h-9';
-  const titleSize =
-    size === 'sm'
-      ? 'text-base tracking-[0.26em]'
-      : size === 'lg'
-        ? 'text-2xl tracking-[0.3em]'
-        : 'text-lg sm:text-xl tracking-[0.28em]';
-  const subSize =
-    size === 'sm'
-      ? 'text-[8px] tracking-[0.34em]'
-      : size === 'lg'
-        ? 'text-[10px] tracking-[0.38em]'
-        : 'text-[9px] tracking-[0.35em]';
+    const iconSize =
+      size === 'sm'
+        ? 'w-8 h-8 sm:w-10 sm:h-10'
+        : size === 'lg'
+          ? 'w-20 h-20 sm:w-24 sm:h-24'
+          : 'w-11 h-11 sm:w-12 sm:h-12';
 
-  return (
-    <span className={`inline-flex items-center gap-3 select-none whitespace-nowrap shrink-0 ${className}`}>
-      <svg
-        viewBox="0 0 48 48"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className={`${iconSize} shrink-0`}
-        aria-hidden="true"
+    const titleSize =
+      size === 'sm'
+        ? 'text-[13px] tracking-[0.14em] sm:text-base sm:tracking-[0.22em]'
+        : size === 'lg'
+          ? 'text-2xl sm:text-3xl tracking-[0.26em]'
+          : 'text-base sm:text-xl tracking-[0.2em] sm:tracking-[0.24em]';
+
+    const subSize =
+      size === 'sm'
+        ? 'text-[7.5px] tracking-[0.24em] sm:text-[9px] sm:tracking-[0.34em]'
+        : size === 'lg'
+          ? 'text-[10px] sm:text-[11px] tracking-[0.38em]'
+          : 'text-[8.5px] sm:text-[9px] tracking-[0.32em] sm:tracking-[0.36em]';
+
+    const isStacked = size === 'lg';
+
+    return (
+      <span
+        data-fx-ignore
+        className={`inline-flex max-w-full ${
+          isStacked
+            ? 'flex-col items-center gap-4 text-center'
+            : 'items-center gap-2.5 sm:gap-3.5'
+        } select-none whitespace-nowrap shrink-0 ${className}`}
       >
-        <rect
-          x="5"
-          y="5"
-          width="38"
-          height="38"
-          stroke={strokeAccent}
-          strokeWidth="1.35"
-        />
-        <path
-          d="M19 14V29C19 32.3137 16.3137 35 13 35"
-          stroke={strokePrimary}
-          strokeWidth="1.7"
-          strokeLinecap="square"
-        />
-        <path
-          d="M27 14V34"
-          stroke={strokePrimary}
-          strokeWidth="1.7"
-          strokeLinecap="square"
-        />
-        <path
-          d="M27 24H35"
-          stroke={strokeAccent}
-          strokeWidth="1.4"
-          strokeLinecap="square"
-        />
-      </svg>
-
-      <span className="flex flex-col leading-none">
         <span
-          className={`font-serif font-medium uppercase ${titleSize} ${primaryText}`}
+          className={`${iconSize} shrink-0 overflow-hidden rounded-[2px] border bg-[#E8DFD0] ${frameBorder}`}
         >
-          JIYA
+          <StudioImage
+            asset={STUDIO_MEDIA.studioLogoMark}
+            alt="Jiya Interior Design Studio Logo"
+            priority
+            draggable={false}
+            sizes={size === 'lg' ? '96px' : size === 'md' ? '48px' : '40px'}
+            className="w-full h-full object-cover"
+          />
         </span>
-        <span
-          className={`mt-1 font-sans font-medium uppercase ${subSize} ${secondaryText}`}
-        >
-          INTERIOR STUDIO
+
+        <span className={`flex flex-col leading-none min-w-0 ${isStacked ? 'items-center' : ''}`}>
+          <span
+            className={`preserve-tracking font-serif font-medium uppercase ${titleSize} ${primaryText}`}
+          >
+            JIYA INTERIOR
+          </span>
+          <span
+            className={`preserve-tracking mt-1 font-sans font-medium uppercase ${subSize} ${secondaryText}`}
+          >
+            DESIGN STUDIO
+          </span>
         </span>
       </span>
-    </span>
-  );
-};
+    );
+  }
+);
+
+BrandMark.displayName = 'BrandMark';

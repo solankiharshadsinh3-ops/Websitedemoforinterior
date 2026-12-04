@@ -1,11 +1,174 @@
-export const STUDIO_IMAGES = {
-  heroLiving: '/src/assets/images/hero_luxury_living_1796355925879.jpg',
-  aboutEditorial: '/src/assets/images/about_editorial_suite_1796355926652.jpg',
-  bedroomSanctuary: '/src/assets/images/portfolio_bedroom_sanctuary_1796355926539.jpg',
-  modularKitchen: '/src/assets/images/portfolio_modular_kitchen_1796355926621.jpg',
-  bareShell: '/src/assets/images/before_after_bare_shell_1796355928354.jpg',
-  finishedLuxury: '/src/assets/images/before_after_finished_luxury_1796355927866.jpg',
-} as const;
+export interface MediaAsset {
+  basePath: string;
+  width: number;
+  height: number;
+}
+
+export const STUDIO_MEDIA = {
+  // Real Studio Brand Reception Wall & Cropped Monogram Logo
+  studioBrandWall: {
+    basePath: '/assets/curated/studio_brand_wall',
+    width: 431,
+    height: 228,
+  },
+  studioLogoMark: {
+    basePath: '/assets/curated/studio_logo_mark',
+    width: 156,
+    height: 156,
+  },
+
+  // Signature Multi-Angle Residence (Living + Dining)
+  residenceLivingTv: {
+    basePath: '/assets/curated/residence_living_tv',
+    width: 1080,
+    height: 821,
+  },
+  residenceLivingSofa: {
+    basePath: '/assets/curated/residence_living_sofa',
+    width: 1080,
+    height: 821,
+  },
+  residenceLivingWide: {
+    basePath: '/assets/curated/residence_living_wide',
+    width: 1080,
+    height: 821,
+  },
+  residenceDiningView: {
+    basePath: '/assets/curated/residence_dining_view',
+    width: 1080,
+    height: 821,
+  },
+
+  // Living Room & Lounge Studies
+  livingWarmBeige: {
+    basePath: '/assets/curated/living_warm_beige',
+    width: 598,
+    height: 605,
+  },
+  livingFlutedCeiling: {
+    basePath: '/assets/curated/living_fluted_ceiling',
+    width: 554,
+    height: 284,
+  },
+  livingChandelierSalon: {
+    basePath: '/assets/curated/living_chandelier_salon',
+    width: 544,
+    height: 264,
+  },
+
+  // Bedroom Suites
+  bedroomMedallionSuite: {
+    basePath: '/assets/curated/bedroom_medallion_suite',
+    width: 765,
+    height: 1020,
+  },
+  bedroomLuxurySanctuary: {
+    basePath: '/assets/curated/bedroom_luxury_sanctuary',
+    width: 765,
+    height: 1020,
+  },
+  bedroomFloralArch: {
+    basePath: '/assets/curated/bedroom_floral_arch',
+    width: 781,
+    height: 753,
+  },
+  bedroomCharcoalArch: {
+    basePath: '/assets/curated/bedroom_charcoal_arch',
+    width: 690,
+    height: 743,
+  },
+  bedroomChildrenStudy: {
+    basePath: '/assets/curated/bedroom_children_study',
+    width: 568,
+    height: 326,
+  },
+  bedroomArchBlush: {
+    basePath: '/assets/curated/bedroom_arch_blush',
+    width: 378,
+    height: 502,
+  },
+  bedroomArchButterfly: {
+    basePath: '/assets/curated/bedroom_arch_butterfly',
+    width: 378,
+    height: 502,
+  },
+  bedroomArchBotanical: {
+    basePath: '/assets/curated/bedroom_arch_botanical',
+    width: 378,
+    height: 502,
+  },
+  bedroomArchBlue: {
+    basePath: '/assets/curated/bedroom_arch_blue',
+    width: 378,
+    height: 502,
+  },
+
+  // Modular Kitchens
+  kitchenSageTaupe: {
+    basePath: '/assets/curated/kitchen_sage_taupe',
+    width: 673,
+    height: 482,
+  },
+  kitchenSageLshape: {
+    basePath: '/assets/curated/kitchen_sage_lshape',
+    width: 642,
+    height: 486,
+  },
+
+  // Wall Designs, Materials & Traditional Spaces
+  wallHeadboardPanel: {
+    basePath: '/assets/curated/wall_headboard_panel',
+    width: 294,
+    height: 314,
+  },
+  wallMinimalShelf: {
+    basePath: '/assets/curated/wall_minimal_shelf',
+    width: 294,
+    height: 314,
+  },
+  wallGeometricTexture: {
+    basePath: '/assets/curated/wall_geometric_texture',
+    width: 288,
+    height: 318,
+  },
+  wallMouldingFrames: {
+    basePath: '/assets/curated/wall_moulding_frames',
+    width: 288,
+    height: 314,
+  },
+  traditionalWoodMandir: {
+    basePath: '/assets/curated/traditional_wood_mandir',
+    width: 272,
+    height: 262,
+  },
+  traditionalMarbleMandir: {
+    basePath: '/assets/curated/traditional_marble_mandir',
+    width: 274,
+    height: 262,
+  },
+  materialMarbleSlabs: {
+    basePath: '/assets/curated/material_marble_slabs',
+    width: 690,
+    height: 305,
+  },
+  processTurnkeyCutaway: {
+    basePath: '/assets/curated/process_turnkey_cutaway',
+    width: 546,
+    height: 340,
+  },
+
+  // Structural Bare Shell -> Finished Luxury Reference Pair for Slider Tab 1
+  bareShell: {
+    basePath: '/assets/curated/before_after_bare_shell',
+    width: 1376,
+    height: 768,
+  },
+  finishedLuxury: {
+    basePath: '/assets/curated/before_after_finished_luxury',
+    width: 1376,
+    height: 768,
+  },
+} as const satisfies Record<string, MediaAsset>;
 
 export interface ServiceItem {
   id: string;
@@ -15,7 +178,7 @@ export interface ServiceItem {
   description: string;
   scope: string[];
   spatialFocus: string;
-  image: string;
+  image: MediaAsset;
   imageAlt: string;
   imagePosition?: string;
 }
@@ -34,8 +197,8 @@ export const SERVICES: ServiceItem[] = [
       'Curated furniture, upholstery, lighting & textile styling',
     ],
     spatialFocus: 'Villas, Bungalows & Luxury Apartments in Gandhinagar',
-    image: STUDIO_IMAGES.heroLiving,
-    imageAlt: 'Warm contemporary luxury residential living space with bespoke wood and soft linen textures',
+    image: STUDIO_MEDIA.residenceLivingTv,
+    imageAlt: 'Jiya Interior Design Studio living and dining 3D residential interior design with marble TV feature wall',
   },
   {
     id: 'commercial-interior-design',
@@ -50,8 +213,8 @@ export const SERVICES: ServiceItem[] = [
       'Durable architectural surfaces tailored for daily operations',
     ],
     spatialFocus: 'Boutique Offices, Studios & Client Lounges',
-    image: STUDIO_IMAGES.aboutEditorial,
-    imageAlt: 'Architectural foyer and executive meeting suite with fluted oak paneling and stone plinth',
+    image: STUDIO_MEDIA.livingChandelierSalon,
+    imageAlt: 'Architectural lounge featuring sculptural spiral chandelier and geometric wall paneling',
   },
   {
     id: 'living-room-design',
@@ -66,8 +229,8 @@ export const SERVICES: ServiceItem[] = [
       'Custom media consoles, stone tables & tailored drapery',
     ],
     spatialFocus: 'Formal Drawing Rooms & Family Lounges',
-    image: STUDIO_IMAGES.finishedLuxury,
-    imageAlt: 'Sunlit luxury living room with curved ivory sofa and recessed warm cove lighting',
+    image: STUDIO_MEDIA.livingWarmBeige,
+    imageAlt: 'Warm beige and dark walnut living room design with soft drapery and natural textures',
   },
   {
     id: 'bedroom-design',
@@ -82,8 +245,8 @@ export const SERVICES: ServiceItem[] = [
       'Soft dimmed bedside illumination & serene color palettes',
     ],
     spatialFocus: 'Primary Suites & Guest Sanctuaries',
-    image: STUDIO_IMAGES.bedroomSanctuary,
-    imageAlt: 'Peaceful luxury bedroom suite with fluted walnut wall and ivory linen upholstery',
+    image: STUDIO_MEDIA.bedroomMedallionSuite,
+    imageAlt: 'Primary bedroom suite with fluted wall paneling, backlit strips, and circular marble brass medallion',
   },
   {
     id: 'modular-kitchen-design',
@@ -98,8 +261,8 @@ export const SERVICES: ServiceItem[] = [
       'Heat-resistant stone countertops & under-cabinet lighting',
     ],
     spatialFocus: 'Island Kitchens, Parallel & L-Shaped Layouts',
-    image: STUDIO_IMAGES.modularKitchen,
-    imageAlt: 'Contemporary beige modular kitchen with Taj Mahal quartzite waterfall island',
+    image: STUDIO_MEDIA.kitchenSageTaupe,
+    imageAlt: 'Contemporary modular kitchen featuring wood and taupe cabinetry, fluted backsplash, and pendant lights',
   },
   {
     id: '3d-interior-visualization',
@@ -114,8 +277,8 @@ export const SERVICES: ServiceItem[] = [
       'Multiple camera perspectives for confident decision-making',
     ],
     spatialFocus: 'Pre-Execution Visual Clarity',
-    image: STUDIO_IMAGES.bareShell,
-    imageAlt: 'Architectural spatial shell study demonstrating pre-execution interior transformation planning',
+    image: STUDIO_MEDIA.residenceDiningView,
+    imageAlt: 'Photorealistic 3D interior visualization of marble dining suite and backlit display cabinetry',
   },
   {
     id: 'space-planning',
@@ -130,9 +293,8 @@ export const SERVICES: ServiceItem[] = [
       'Furniture scale balancing & concealed storage integration',
     ],
     spatialFocus: 'Flow, Proportion & Everyday Usability',
-    image: STUDIO_IMAGES.aboutEditorial,
-    imageAlt: 'Harmonious dining and entry axis showing clear architectural circulation',
-    imagePosition: 'object-bottom',
+    image: STUDIO_MEDIA.processTurnkeyCutaway,
+    imageAlt: '3D architectural spatial cutaway model over CAD floor plans showing room zoning and structure',
   },
   {
     id: 'design-and-execution',
@@ -147,9 +309,8 @@ export const SERVICES: ServiceItem[] = [
       'Final styling, lighting calibration & turnkey handover',
     ],
     spatialFocus: 'Coordinated Concept-to-Handover Delivery',
-    image: STUDIO_IMAGES.heroLiving,
-    imageAlt: 'Finished residential living space showcasing cohesive carpentry, lighting, and styling execution',
-    imagePosition: 'object-right',
+    image: STUDIO_MEDIA.livingFlutedCeiling,
+    imageAlt: 'Executed residential living space featuring wooden ceiling cove lighting and brass-inlaid wall paneling',
   },
 ];
 
@@ -177,149 +338,211 @@ export interface PortfolioProject {
   designDirection: string;
   materials: string[];
   inspirationLabel: string;
-  coverImage: string;
+  coverImage: MediaAsset;
   coverAlt: string;
   gallery: {
-    src: string;
+    asset: MediaAsset;
     alt: string;
     caption: string;
   }[];
   featured?: boolean;
 }
 
-/**
- * Reusable project template: append new verified projects here as the studio portfolio expands.
- * Current visuals are explicitly labeled as Design Inspiration / Concept Studies.
- */
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    id: 'surya-pavilion-living',
-    title: 'The Travertine & Teak Pavilion',
+    id: 'signature-marble-residence',
+    title: 'The Signature Residence — Living & Dining',
     category: 'LIVING ROOM',
-    subtitle: 'Design Inspiration · Concept Study 01',
+    subtitle: '3D Visualization · Multi-Angle Study',
     description:
-      'An expansive living volume anchored by a sculptural solid teak credenza, curved ivory bouclé seating, and soft cove-lit ceiling planes that filter golden afternoon light.',
+      'A cohesive open-plan living and dining visualization featuring veined marble feature walls, linear cove lighting, brass-trimmed glass cabinetry, and sculpted upholstered seating.',
     designDirection:
-      'Layered natural textures—honed travertine, raw woven jute, and sheer floor-to-ceiling linen—create an unhurried sanctuary tailored for contemporary Indian living.',
-    materials: ['Honed Travertine', 'Sculpted Teak', 'Ivory Bouclé', 'Limewash Plaster'],
-    inspirationLabel: 'Design Inspiration / Concept Demonstration',
-    coverImage: STUDIO_IMAGES.heroLiving,
-    coverAlt: 'Luxury living room inspiration study featuring curved cream sofa and carved wood credenza',
+      'Continuous stone flooring and warm taupe cabinetry unify the formal lounge, dining suite, and media focal wall across every sightline.',
+    materials: ['Bookmatched Marble', 'Warm Taupe Lacquer', 'Brushed Brass Profiles', 'Linear Cove LED'],
+    inspirationLabel: 'Jiya Studio 3D Visualization',
+    coverImage: STUDIO_MEDIA.residenceLivingTv,
+    coverAlt: 'Open-plan 3D living and dining visualization with veined marble TV wall and chandelier',
     featured: true,
     gallery: [
       {
-        src: STUDIO_IMAGES.heroLiving,
-        alt: 'Main living lounge perspective with sheer drapes and warm cove lighting',
-        caption: 'Primary Lounge Perspective — Daylight & Curved Seating Balance',
+        asset: STUDIO_MEDIA.residenceLivingTv,
+        alt: 'Media wall and dining view with backlit marble paneling',
+        caption: 'Angle 01 — Media Feature Wall & Brass Display Cabinet',
       },
       {
-        src: STUDIO_IMAGES.finishedLuxury,
-        alt: 'Alternative living room angle showing travertine round coffee table and art wall',
-        caption: 'Secondary Angle — Minimalist Art Wall & Console Composition',
+        asset: STUDIO_MEDIA.residenceLivingWide,
+        alt: 'Wide living room perspective showing sectional sofa and round mirror focal wall',
+        caption: 'Angle 02 — Sectional Lounge & Accent Mirror Composition',
+      },
+      {
+        asset: STUDIO_MEDIA.residenceLivingSofa,
+        alt: 'Lounge perspective looking down the gallery corridor toward the media unit',
+        caption: 'Angle 03 — Sofa Silhouette & Nesting Marble Tables',
+      },
+      {
+        asset: STUDIO_MEDIA.residenceDiningView,
+        alt: 'Close perspective of the marble dining table and terracotta upholstered chairs',
+        caption: 'Angle 04 — Fluted Pedestal Marble Dining Suite',
       },
     ],
   },
   {
-    id: 'serene-walnut-suite',
-    title: 'The Fluted Walnut Sanctuary',
+    id: 'brass-medallion-primary-suite',
+    title: 'Brass Medallion & Fluted Primary Suite',
     category: 'BEDROOM',
-    subtitle: 'Design Inspiration · Concept Study 02',
+    subtitle: '3D Visualization · Primary Bedroom',
     description:
-      'A tranquil primary bedroom designed around vertical fluted walnut timber, an extended ivory linen headboard, and warm alabaster pendant illumination.',
+      'A serene luxury bedroom anchored by symmetrical vertical wall fluting, recessed warm illumination, a circular marble-and-brass focal medallion, and curved upholstered bedding.',
     designDirection:
-      'Vertical timber rhythm draws the eye upward while muted oatmeal textiles and travertine drum tables maintain visual calm from dawn to dusk.',
-    materials: ['Fluted American Walnut', 'Organic Linen', 'Alabaster Brass', 'Travertine Stone'],
-    inspirationLabel: 'Design Inspiration / Concept Demonstration',
-    coverImage: STUDIO_IMAGES.bedroomSanctuary,
-    coverAlt: 'Luxury bedroom concept study with fluted walnut paneling and alabaster pendants',
+      'Soft greige tones and glowing architectural verticals balance the dramatic dual-ring pendant centerpiece above the bed.',
+    materials: ['Fluted Wall Panels', 'Marble & Brass Inlay', 'Curved Upholstered Bed', 'Ring Chandelier'],
+    inspirationLabel: 'Jiya Studio 3D Visualization',
+    coverImage: STUDIO_MEDIA.bedroomMedallionSuite,
+    coverAlt: 'Luxury primary bedroom with fluted taupe walls, backlit lines, and brass marble medallion',
     gallery: [
       {
-        src: STUDIO_IMAGES.bedroomSanctuary,
-        alt: 'Primary bedroom headboard wall with warm alabaster pendants',
-        caption: 'Sleeping Zone — Fluted Timber Rhythm & Soft Morning Light',
+        asset: STUDIO_MEDIA.bedroomMedallionSuite,
+        alt: 'Primary suite centered on custom marble and brass circular medallion',
+        caption: 'Primary Elevation — Symmetric Lighting & Fluted Joinery',
       },
       {
-        src: STUDIO_IMAGES.aboutEditorial,
-        alt: 'Adjacent foyer material transition in warm timber and stone',
-        caption: 'Suite Threshold — Material Continuity in Timber & Vein-Cut Marble',
+        asset: STUDIO_MEDIA.bedroomCharcoalArch,
+        alt: 'Moody charcoal and blush circular backlit headboard bedroom',
+        caption: 'Concept Variant — Charcoal & Blush Cove-Lit Arch',
+      },
+      {
+        asset: STUDIO_MEDIA.bedroomChildrenStudy,
+        alt: 'Contemporary guest and children bedroom with window bay seating',
+        caption: 'Secondary Suite — Geometric Wall Art & Bay Window Lounge',
       },
     ],
   },
   {
-    id: 'monolith-quartzite-kitchen',
-    title: 'Cashmere & Quartzite Atelier',
+    id: 'sage-oak-modular-kitchens',
+    title: 'Sage, Taupe & Oak Modular Kitchens',
     category: 'KITCHEN',
-    subtitle: 'Design Inspiration · Concept Study 03',
+    subtitle: 'Modular Kitchens · Concept Studies',
     description:
-      'A refined modular kitchen balancing seamless matte cashmere cabinetry with a monolithic honed quartzite waterfall island and fluted oak breakfast counter.',
+      'Clean matte modular kitchens pairing sage green and cashmere grey cabinetry with natural oak upper storage, fluted tile backsplashes, and integrated appliance towers.',
     designDirection:
-      'Integrated appliances and concealed warm LED strips keep prep surfaces uncluttered while brushed champagne brass fixtures lend quiet warmth.',
-    materials: ['Matte Cashmere Lacquer', 'Honed Quartzite', 'Fluted White Oak', 'Brushed Brass'],
-    inspirationLabel: 'Design Inspiration / Concept Demonstration',
-    coverImage: STUDIO_IMAGES.modularKitchen,
-    coverAlt: 'Modern luxury modular kitchen concept with waterfall island and warm cabinetry',
+      'Thoughtful work triangles and breakfast peninsulas maximize counter utility while keeping warm wood and stone tones effortless to maintain.',
+    materials: ['Sage Matte Laminate', 'Peach Oak Woodgrain', 'Fluted Backsplash Tile', 'Quartz Countertops'],
+    inspirationLabel: 'Modular Kitchen Study',
+    coverImage: STUDIO_MEDIA.kitchenSageTaupe,
+    coverAlt: 'Modern modular kitchen with taupe and oak cabinets, fluted backsplash, and glass pendant lights',
     gallery: [
       {
-        src: STUDIO_IMAGES.modularKitchen,
-        alt: 'Full kitchen view with matte cabinetry and waterfall island',
-        caption: 'Culinary Island — Seamless Storage & Under-Cabinet Illumination',
+        asset: STUDIO_MEDIA.kitchenSageTaupe,
+        alt: 'Parallel modular kitchen with wood overhead cabinets and dining nook',
+        caption: 'Taupe & Oak Edition — Linear Task Lighting & Dining Table',
       },
       {
-        src: STUDIO_IMAGES.aboutEditorial,
-        alt: 'Adjacent formal dining room with linen chairs and oak framing',
-        caption: 'Dining Connection — Visual Flow From Kitchen to Table',
+        asset: STUDIO_MEDIA.kitchenSageLshape,
+        alt: 'L-shaped sage green modular kitchen with breakfast peninsula',
+        caption: 'Sage & Oak Edition — L-Shaped Peninsula & Built-In Ovens',
+      },
+      {
+        asset: STUDIO_MEDIA.materialMarbleSlabs,
+        alt: 'Natural veined grey stone slab options for countertops and wall cladding',
+        caption: 'Material Selection — Honed Veined Stone Surfaces',
       },
     ],
   },
   {
-    id: 'atelier-foyer-lounge',
-    title: 'Fluted Oak Executive Gallery',
-    category: 'COMMERCIAL SPACES',
-    subtitle: 'Design Inspiration · Concept Study 04',
+    id: 'arched-cove-bedroom-series',
+    title: 'Arched Cove-Lit Bedroom Collection',
+    category: 'BEDROOM',
+    subtitle: 'Design Inspiration · Bespoke Headboards',
     description:
-      'A refined commercial reception and client consultation lounge defined by architectural oak battens, a veined marble plinth, and terrazzo flooring with brass inlays.',
+      'A curated study of curved architectural headboard arches illuminated with concealed perimeter LEDs, paired with botanical murals, fluted paneling, and custom side tables.',
     designDirection:
-      'Designed to communicate quiet authority and hospitality the moment guests step inside, pairing tactile stone surfaces with acoustic timber detailing.',
-    materials: ['Architectural Oak', 'Calacatta Marble', 'Brass Inlay Terrazzo', 'Tailored Linen'],
-    inspirationLabel: 'Design Inspiration / Concept Demonstration',
-    coverImage: STUDIO_IMAGES.aboutEditorial,
-    coverAlt: 'Commercial foyer and lounge inspiration with oak battens and marble console',
+      'Arched geometry softens rectilinear bedrooms, turning the headboard wall into a glowing sculptural focal piece.',
+    materials: ['Concealed Cove LED', 'Textured Wall Murals', 'Timber Fluting', 'Upholstered Linen'],
+    inspirationLabel: 'Design Inspiration Study',
+    coverImage: STUDIO_MEDIA.bedroomFloralArch,
+    coverAlt: 'Bedroom featuring large illuminated floral arch headboard and fluted backdrop',
     gallery: [
       {
-        src: STUDIO_IMAGES.aboutEditorial,
-        alt: 'Reception foyer and meeting table with oak paneling',
-        caption: 'Arrival Axis — Architectural Marble Console & Client Lounge',
+        asset: STUDIO_MEDIA.bedroomFloralArch,
+        alt: 'Backlit floral arch bedroom with terracotta bedding',
+        caption: 'Botanical Relief Arch — Warm Cove Perimeter Lighting',
       },
       {
-        src: STUDIO_IMAGES.finishedLuxury,
-        alt: 'Client hospitality lounge area with warm cove lighting',
-        caption: 'Hospitality Lounge — Calm Seating for Design Presentations',
+        asset: STUDIO_MEDIA.bedroomArchBlush,
+        alt: 'Blush and charcoal circular backlit arch bedroom',
+        caption: 'Circular Halo Arch — Smoked Glass Pendant Trio',
+      },
+      {
+        asset: STUDIO_MEDIA.bedroomArchBotanical,
+        alt: 'Minimal sunrise botanical arch bedroom with rounded mirrors',
+        caption: 'Sunrise Mural Arch — Framed Plaster Wall Molding',
+      },
+      {
+        asset: STUDIO_MEDIA.bedroomArchBlue,
+        alt: 'Powder blue fluted timber arch bedroom with oval ceiling cove',
+        caption: 'Coastal Timber Arch — Fluted Headboard & Recessed Mirrors',
       },
     ],
   },
   {
-    id: 'horizon-balcony-salon',
-    title: 'Warm Limewash Residence Lounge',
+    id: 'warm-lounge-chandelier-salon',
+    title: 'Warm Timber Ceiling & Sculptural Lounge',
     category: 'LIVING ROOM',
-    subtitle: 'Design Inspiration · Concept Study 05',
+    subtitle: '3D Visualization · Living Spaces',
     description:
-      'An airy open-plan living salon framed by wide-plank oak floors, hand-troweled limewash walls, and generous daylight opening onto a landscaped terrace.',
+      'Sophisticated living room studies combining timber-clad cove ceilings, brass-inlaid accent panels, geometric wall trim, and dramatic sculptural lighting fixtures.',
     designDirection:
-      'Low-slung curved upholstery preserves unobstructed sightlines toward the outdoors while blackened wood accents anchor the architectural perimeter.',
-    materials: ['Mineral Limewash', 'Wide-Plank Oak', 'Blackened Ash', 'Woven Jute'],
-    inspirationLabel: 'Design Inspiration / Concept Demonstration',
-    coverImage: STUDIO_IMAGES.finishedLuxury,
-    coverAlt: 'Open plan living salon concept with curved sofa and terrace daylight',
+      'Balancing rich espresso and warm beige seating against crisp architectural wall lines creates inviting spaces for hosting and relaxation.',
+    materials: ['Veneer Ceiling Cladding', 'Brass Accent Strips', 'Dark Walnut Trim', 'Warm Beige Upholstery'],
+    inspirationLabel: 'Living Room Concept Study',
+    coverImage: STUDIO_MEDIA.livingFlutedCeiling,
+    coverAlt: 'Living room with timber-clad recessed cove ceiling and brass-inlaid feature wall',
     gallery: [
       {
-        src: STUDIO_IMAGES.finishedLuxury,
-        alt: 'Completed luxury living room concept view',
-        caption: 'Completed Concept — Soft Daylight & Architectural Cove Ceiling',
+        asset: STUDIO_MEDIA.livingFlutedCeiling,
+        alt: 'Wooden false ceiling with warm cove lighting and brass-accented grey feature wall',
+        caption: 'Timber Ceiling Lounge — Brass-Inlaid Feature Wall',
       },
       {
-        src: STUDIO_IMAGES.bareShell,
-        alt: 'Structural bare shell reference prior to interior execution',
-        caption: 'Pre-Design Shell — Structural Spatial Baseline',
+        asset: STUDIO_MEDIA.livingChandelierSalon,
+        alt: 'Double-height lounge with spiral chandelier and espresso sectional',
+        caption: 'Sculptural Chandelier Salon — Geometric Wall Trim',
+      },
+      {
+        asset: STUDIO_MEDIA.livingWarmBeige,
+        alt: 'Warm beige and dark chocolate drapery living space',
+        caption: 'Warm Neutrals Theme — Textured Drapery & Walnut Console',
+      },
+    ],
+  },
+  {
+    id: 'luxury-fluted-bedroom-sanctuary',
+    title: 'Serene Primary Bedroom — Fluted Panelling & Halo Lighting',
+    category: 'BEDROOM',
+    subtitle: 'Bespoke Bedroom Sanctuary · Primary Suite',
+    description:
+      'A calm, architecturally balanced primary bedroom showcasing tall fluted wall panels, warm vertical recessed illumination, a circular veined marble-and-brass focal medallion, and a wrap-around ivory upholstered headboard.',
+    designDirection:
+      'Layered cove lighting along the tray ceiling, dual brushed-gold ring chandeliers, and suspended bedside glow pendants establish an inviting sanctuary rhythm.',
+    materials: ['Fluted Taupe Panelling', 'Veined Marble & Brass Medallion', 'Ivory Upholstered Headboard', 'Warm Cove & Ring Pendants'],
+    inspirationLabel: 'Primary Bedroom Concept',
+    coverImage: STUDIO_MEDIA.bedroomLuxurySanctuary,
+    coverAlt: 'Serene luxury primary bedroom with fluted wall paneling, warm recessed vertical lighting, circular marble brass medallion, and dual-ring chandelier',
+    gallery: [
+      {
+        asset: STUDIO_MEDIA.bedroomLuxurySanctuary,
+        alt: 'Luxury primary bedroom with fluted taupe walls, glowing vertical lines, brass medallion, and dual-ring chandelier',
+        caption: 'Primary Elevation — Fluted Panelling, Marble Medallion & Dual-Ring Chandelier',
+      },
+      {
+        asset: STUDIO_MEDIA.wallHeadboardPanel,
+        alt: 'Upholstered panelled headboard wall with warm linear backlit cove',
+        caption: 'Headboard Detailing — Tufted Paneling & Warm Linear Cove',
+      },
+      {
+        asset: STUDIO_MEDIA.bedroomCharcoalArch,
+        alt: 'Moody charcoal and blush backlit arch bedroom concept',
+        caption: 'Evening Mood Study — Backlit Cove Ring & Sculptural Side Lamps',
       },
     ],
   },
@@ -332,8 +555,8 @@ export interface TransformationItem {
   subtitle: string;
   beforeLabel: string;
   afterLabel: string;
-  beforeImage: string;
-  afterImage: string;
+  beforeImage: MediaAsset;
+  afterImage: MediaAsset;
   isConceptOverlayStudy: boolean;
   description: string;
   keyChanges: string[];
@@ -344,14 +567,14 @@ export const TRANSFORMATIONS: TransformationItem[] = [
     id: 'living-transformation',
     category: 'Living Room Transformation',
     title: 'Bare Structural Shell to Warm Living Sanctuary',
-    subtitle: 'Demonstration Comparison · Bare Concrete to Finished Luxury Interior',
+    subtitle: 'Demonstration Comparison · Bare Concrete to Finished Concept',
     beforeLabel: 'BEFORE · BARE SHELL',
     afterLabel: 'AFTER · FINISHED CONCEPT',
-    beforeImage: STUDIO_IMAGES.bareShell,
-    afterImage: STUDIO_IMAGES.finishedLuxury,
+    beforeImage: STUDIO_MEDIA.bareShell,
+    afterImage: STUDIO_MEDIA.finishedLuxury,
     isConceptOverlayStudy: false,
     description:
-      'Comparing an unfinished cement-plastered residential shell against a completed luxury concept with limewash walls, recessed cove lighting, oak flooring, and curved seating.',
+      'Comparing an unfinished cement-plastered residential shell against a completed luxury living room with limewash walls, recessed cove lighting, oak flooring, and curved seating.',
     keyChanges: [
       'Recessed false ceiling with warm 2700K indirect cove illumination',
       'Hand-troweled ivory limewash walls replacing raw cement plaster',
@@ -361,55 +584,55 @@ export const TRANSFORMATIONS: TransformationItem[] = [
   {
     id: 'bedroom-transformation',
     category: 'Bedroom Transformation',
-    title: 'Unfinished Architectural Volume to Primary Suite',
-    subtitle: 'Demonstration Study · Monochrome Structural Framing vs. Finished Palette',
+    title: 'Structural Elevation to Brass Medallion Suite',
+    subtitle: 'Studio 3D Concept Study · Raw Structural Grid vs. Finished Execution',
     beforeLabel: 'BEFORE · STRUCTURAL STUDY',
-    afterLabel: 'AFTER · FINISHED CONCEPT',
-    beforeImage: STUDIO_IMAGES.bedroomSanctuary,
-    afterImage: STUDIO_IMAGES.bedroomSanctuary,
+    afterLabel: 'AFTER · 3D VISUALIZATION',
+    beforeImage: STUDIO_MEDIA.bedroomMedallionSuite,
+    afterImage: STUDIO_MEDIA.bedroomMedallionSuite,
     isConceptOverlayStudy: true,
     description:
-      'Illustrating how fluted walnut wall paneling, alabaster pendants, and warm upholstered textures transform an unstyled architectural shell into a serene retreat.',
+      'Illustrating how vertical wall fluting, concealed warm cove channels, and a custom marble-and-brass focal medallion transform a bare bedroom wall into a refined sanctuary.',
     keyChanges: [
-      'Full-height fluted walnut paneling anchoring the sleeping zone',
-      'Suspended alabaster lighting freeing travertine bedside tables',
-      'Layered organic linen textiles softening acoustic & visual lines',
+      'Full-height vertical wall fluting with recessed linear LED strips',
+      'Custom circular bookmatched marble and brushed brass wall medallion',
+      'Suspended dual-ring chandelier and curved upholstered bed frame',
     ],
   },
   {
     id: 'kitchen-transformation',
     category: 'Kitchen Transformation',
-    title: 'Spatial Grid to Monolithic Quartzite Kitchen',
-    subtitle: 'Demonstration Study · Raw Layout Geometry vs. Material Execution',
+    title: 'Spatial Grid to Sage & Oak Modular Kitchen',
+    subtitle: 'Studio Concept Study · Raw Layout Geometry vs. Material Execution',
     beforeLabel: 'BEFORE · SPATIAL STUDY',
     afterLabel: 'AFTER · FINISHED CONCEPT',
-    beforeImage: STUDIO_IMAGES.modularKitchen,
-    afterImage: STUDIO_IMAGES.modularKitchen,
+    beforeImage: STUDIO_MEDIA.kitchenSageLshape,
+    afterImage: STUDIO_MEDIA.kitchenSageLshape,
     isConceptOverlayStudy: true,
     description:
-      'Demonstrating the shift from raw modular layout planning to a seamless cashmere cabinetry system with a waterfall quartzite island and integrated task lighting.',
+      'Demonstrating the transformation from raw spatial zoning into an ergonomic L-shaped modular kitchen with sage cabinetry, peach oak overheads, and breakfast counter seating.',
     keyChanges: [
-      'Floor-to-ceiling matte cabinetry maximizing concealed storage',
-      'Monolithic Taj Mahal quartzite island with fluted wood seating',
-      'Warm linear LED illumination highlighting natural stone veining',
+      'Floor-to-ceiling modular cabinetry maximizing concealed appliance storage',
+      'Breakfast peninsula anchored in warm oak grain and matte black accents',
+      'Under-cabinet warm linear LED strips over fluted ceramic backsplash',
     ],
   },
   {
     id: 'complete-home-transformation',
     category: 'Complete Home Transformation',
     title: 'Architectural Concept to Cohesive Residence',
-    subtitle: 'Demonstration Study · Envelope Linework vs. Turnkey Living Experience',
+    subtitle: 'Studio 3D Visualization · Spatial Blueprint vs. Turnkey Living',
     beforeLabel: 'BEFORE · CONCEPT GRID',
-    afterLabel: 'AFTER · FINISHED CONCEPT',
-    beforeImage: STUDIO_IMAGES.heroLiving,
-    afterImage: STUDIO_IMAGES.heroLiving,
+    afterLabel: 'AFTER · 3D VISUALIZATION',
+    beforeImage: STUDIO_MEDIA.residenceLivingWide,
+    afterImage: STUDIO_MEDIA.residenceLivingWide,
     isConceptOverlayStudy: true,
     description:
-      'Showcasing how coordinated space planning, custom millwork, lighting design, and material curation unite every zone of a modern home.',
+      'Showcasing how coordinated space planning, custom millwork, feature marble walls, and ambient lighting unite living and dining zones across an entire home.',
     keyChanges: [
-      'Unified warm beige, natural teak, and stone material language',
-      'Balanced conversational zones preserving indoor-outdoor views',
-      'Tailored window treatments calibrating natural daylight',
+      'Unified stone flooring and warm neutral material palette throughout',
+      'Backlit brass glass display cabinetry framing the dining-living transition',
+      'Layered ceiling cove, track, and architectural spotlighting',
     ],
   },
 ];
@@ -429,9 +652,9 @@ export const SIGNATURE_DETAILS: PhilosophyDetail[] = [
     id: 'material-harmony',
     number: '01',
     title: 'Material Harmony',
-    materialNote: 'Travertine · Natural Teak · Limewash',
+    materialNote: 'Veined Marble · Natural Walnut · Oak',
     description:
-      'Honest natural stones, timber grains, and mineral plasters composed so every surface ages with quiet grace.',
+      'Honest natural stones, warm timber grains, and matte mineral finishes composed so every surface ages with quiet grace.',
     swatchGradient: 'from-[#E8DFD0] via-[#D8CCB8] to-[#BFA98A]',
     accentTone: '#96836D',
   },
@@ -439,7 +662,7 @@ export const SIGNATURE_DETAILS: PhilosophyDetail[] = [
     id: 'lighting-ambience',
     number: '02',
     title: 'Lighting & Ambience',
-    materialNote: '2700K Cove Glow · Alabaster · Daylight',
+    materialNote: 'Cove Illumination · Ring Pendants · Daylight',
     description:
       'Layered architectural illumination that sculpts volume by night while celebrating filtered natural sunlight by day.',
     swatchGradient: 'from-[#F1ECE3] via-[#E5D3B3] to-[#C6A875]',
@@ -469,9 +692,9 @@ export const SIGNATURE_DETAILS: PhilosophyDetail[] = [
     id: 'texture-finishes',
     number: '05',
     title: 'Texture & Finishes',
-    materialNote: 'Bouclé · Fluted Timber · Brushed Brass',
+    materialNote: 'Fluted Timber · Geometric Trim · Brushed Brass',
     description:
-      'Tactile contrast between matte plaster, ribbed wood fluting, woven upholstery, and understated metallic hardware.',
+      'Tactile contrast between smooth plaster, ribbed wood fluting, woven upholstery, and understated metallic hardware.',
     swatchGradient: 'from-[#E6DDD0] via-[#C6A875]/60 to-[#96836D]/60',
     accentTone: '#C6A875',
   },
@@ -479,9 +702,9 @@ export const SIGNATURE_DETAILS: PhilosophyDetail[] = [
     id: 'architectural-details',
     number: '06',
     title: 'Architectural Details',
-    materialNote: 'Shadow Gaps · Mitered Stone · Inlays',
+    materialNote: 'Wall Moulding · Arched Niches · Brass Inlays',
     description:
-      'Precision junctions, recessed skirting lines, and clean shadow gaps where craftsmanship reveals itself up close.',
+      'Precision junctions, glowing arched niches, and clean wall mouldings where craftsmanship reveals itself up close.',
     swatchGradient: 'from-[#3D3A31] via-[#292720] to-[#1D1C17]',
     accentTone: '#C6A875',
   },
@@ -578,43 +801,49 @@ export const DESIGN_PROCESS: ProcessStage[] = [
   },
 ];
 
-export const INSTAGRAM_FRAMES = [
+export const INSTAGRAM_FRAMES: {
+  id: string;
+  image: MediaAsset;
+  alt: string;
+  caption: string;
+  position?: string;
+}[] = [
   {
     id: 'ig-1',
-    image: STUDIO_IMAGES.heroLiving,
-    alt: 'Warm contemporary living room interior showcase',
-    caption: 'Warm Neutrals & Sculptural Wood',
+    image: STUDIO_MEDIA.bedroomMedallionSuite,
+    alt: 'Brass medallion and fluted vertical wall bedroom suite',
+    caption: 'Fluted Timber & Brass Medallion',
   },
   {
     id: 'ig-2',
-    image: STUDIO_IMAGES.aboutEditorial,
-    alt: 'Fluted oak paneling and marble console detail',
-    caption: 'Tactile Stone & Fluted Oak',
+    image: STUDIO_MEDIA.residenceLivingTv,
+    alt: 'Open-plan living and dining 3D visualization',
+    caption: 'Marble Feature Wall & Dining',
   },
   {
     id: 'ig-3',
-    image: STUDIO_IMAGES.bedroomSanctuary,
-    alt: 'Calm primary bedroom interior concept',
-    caption: 'Serene Primary Suite Study',
+    image: STUDIO_MEDIA.kitchenSageLshape,
+    alt: 'Sage green and oak modular kitchen design',
+    caption: 'Sage & Oak Modular Kitchen',
   },
   {
     id: 'ig-4',
-    image: STUDIO_IMAGES.modularKitchen,
-    alt: 'Modern modular kitchen with waterfall stone island',
-    caption: 'Monolithic Quartzite Kitchen',
+    image: STUDIO_MEDIA.bedroomCharcoalArch,
+    alt: 'Charcoal and blush circular cove-lit arch bedroom',
+    caption: 'Halo Cove-Lit Bedroom Arch',
   },
   {
     id: 'ig-5',
-    image: STUDIO_IMAGES.finishedLuxury,
-    alt: 'Cove lit luxury living space with sheer linen curtains',
-    caption: 'Soft Cove Lighting & Linen',
+    image: STUDIO_MEDIA.livingWarmBeige,
+    alt: 'Warm beige living lounge with chocolate drapery',
+    caption: 'Warm Neutrals & Walnut Trim',
   },
   {
     id: 'ig-6',
-    image: STUDIO_IMAGES.aboutEditorial,
-    alt: 'Curated architectural dining corner',
-    caption: 'Details in Brass & Terrazzo',
-    position: 'object-bottom',
+    image: STUDIO_MEDIA.traditionalMarbleMandir,
+    alt: 'Backlit arched marble Mandir pooja unit',
+    caption: 'Backlit Marble Pooja Niche',
+    position: 'object-center',
   },
 ];
 

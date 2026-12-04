@@ -1,6 +1,9 @@
 import React, { Suspense, lazy, useState } from 'react';
+import { LanguageProvider } from './i18n/LanguageContext';
 import { LoadingSequence } from './components/LoadingSequence';
 import { Header } from './components/Header';
+import { ScrollProgressIndicator } from './components/ScrollProgressIndicator';
+import { InteractiveEffects } from './components/InteractiveEffects';
 import { Hero } from './components/Hero';
 import { AboutSection } from './components/AboutSection';
 import { FloatingActions } from './components/FloatingActions';
@@ -42,27 +45,43 @@ export default function App() {
   const [selectedProjectType, setSelectedProjectType] = useState<string | undefined>(undefined);
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#292720]">
-      <LoadingSequence />
-      <Header />
+    <LanguageProvider>
+      <div className="min-h-screen w-full overflow-x-clip bg-[#FAF9F6] text-[#292720]">
+        <LoadingSequence />
+        <Header />
+        <ScrollProgressIndicator />
+        <InteractiveEffects />
 
-      <main>
-        <Hero />
-        <AboutSection />
+        <main>
+          <Hero />
+          <AboutSection />
 
-        <Suspense fallback={<SectionFallback />}>
-          <ServicesSection onSelectProjectType={setSelectedProjectType} />
-          <PortfolioSection onDiscussProject={setSelectedProjectType} />
-          <BeforeAfterSection />
-          <PhilosophyAndWhySection />
-          <ProcessSection />
-          <TrustReviewsInstagramSection />
-          <ContactAndLocationSection preselectedProjectType={selectedProjectType} />
-        </Suspense>
-      </main>
+          <Suspense fallback={<SectionFallback />}>
+            <ServicesSection onSelectProjectType={setSelectedProjectType} />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <PortfolioSection onDiscussProject={setSelectedProjectType} />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <BeforeAfterSection />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <PhilosophyAndWhySection />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <ProcessSection />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <TrustReviewsInstagramSection />
+          </Suspense>
+          <Suspense fallback={<SectionFallback />}>
+            <ContactAndLocationSection preselectedProjectType={selectedProjectType} />
+          </Suspense>
+        </main>
 
-      <Footer />
-      <FloatingActions />
-    </div>
+        <Footer />
+        <FloatingActions />
+      </div>
+    </LanguageProvider>
   );
 }
