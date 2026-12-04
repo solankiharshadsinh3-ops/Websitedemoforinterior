@@ -1,0 +1,8 @@
+{
+  "name": "Jiya Interior Design Studio",
+  "description": "Luxury residential and commercial interior design studio in Vavol, Gandhinagar, Gujarat, crafting timeless spaces and 3D interior visualizations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

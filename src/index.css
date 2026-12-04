@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-beige: #E8DFD0;
+  --color-ivory: #FAF9F6;
+  --color-cream: #F1ECE3;
+  --color-charcoal: #292720;
+  --color-muted-brown: #96836D;
+  --color-champagne: #C6A875;
+  --color-warm-grey: #777268;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF9F6;
+    color: #292720;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C6A875;
+    outline-offset: 2px;
+  }
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Subtle architectural grid overlay for structural study views */
+.architectural-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(41, 39, 32, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(41, 39, 32, 0.14) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes scaleX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
